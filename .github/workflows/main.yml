@@ -50,7 +50,7 @@ jobs:
         GCC_PREFIX=$(find $PWD/tc/gcc/bin -name '*-gcc' | head -n1 | sed 's/.*\///;s/gcc$//')
         echo "Detected GCC prefix: $GCC_PREFIX"
 
-        curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash ${{ github.event.inputs.kernelsu_branch }}
+        curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s -- ${{ github.event.inputs.kernelsu_branch }}
 
         if [ "${{ github.event.inputs.nomount }}" = "true" ]; then
           echo "Setting up nomount [${{ github.event.inputs.nomount_branch }}]"
