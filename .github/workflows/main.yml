@@ -7,7 +7,7 @@ on:
       branch: { description: 'Branch', required: true, default: 'lineage-latte' }
       defconfig: { description: 'Defconfig', required: true, default: 'vendor/alioth_defconfig' }
       gcc_url: { description: 'Eva GCC download link (.xz)', required: true, default: 'https://github.com/mvaisakh/gcc-build/releases/download/15112026/eva-gcc-arm64-15112026.xz' }
-      kernelsu_branch: { description: 'KSU Branch', required: false, default: 'master' }
+      kernelsu_branch: { description: 'KSU Branch', required: false, default: 'main' }
       nomount: { description: 'Enable nomount', required: false, type: boolean, default: true }
       nomount_branch: { description: 'Nomount Branch', required: false, default: 'master' }
 
@@ -50,7 +50,7 @@ jobs:
         GCC_PREFIX=$(find $PWD/tc/gcc/bin -name '*-gcc' | head -n1 | sed 's/.*\///;s/gcc$//')
         echo "Detected GCC prefix: $GCC_PREFIX"
 
-        curl -LSs "https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh" | bash -s ${{ github.event.inputs.kernelsu_branch }}
+        curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash ${{ github.event.inputs.kernelsu_branch }}
 
         if [ "${{ github.event.inputs.nomount }}" = "true" ]; then
           echo "Setting up nomount [${{ github.event.inputs.nomount_branch }}]"
